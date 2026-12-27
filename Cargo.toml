@@ -1,0 +1,16 @@
+[package]
+name = "coakka-http-runtime-rust"
+version = "2.5.1"
+edition = "2021"
+rust-version = "1.77.2"
+license = "Apache-2.0"
+readme = "README.md"
+homepage = "https://coakka.io"
+repository = "https://github.com/phuong-tran/coakka-http-runtime-rust"
+documentation = "https://github.com/phuong-tran/coakka-samples/tree/main/docs/coakka-http-runtime"
+keywords = ["http", "server", "client", "websocket", "streaming"]
+categories = ["web-programming::http-server", "web-programming::http-client"]
+description = "Rust connector for CoAkka HTTP Runtime"
+
+[lib]
+name = "coakka_http_runtime"

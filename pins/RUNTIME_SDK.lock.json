@@ -1,0 +1,81 @@
+{
+  "schema": "coakka.http-connector-runtime-sdk-lock.v3",
+  "version": "2.5.1",
+  "runtime_repository": "coakka-http-runtime",
+  "core_generation": "2.5",
+  "sdk_version": "2.5.0",
+  "qualification_commit": "ce4a86d5693ac2f009cf65fd316ec0c0de0a3dff",
+  "abi": 10,
+  "headers_sha256": {
+    "host.h": "0b4c758a4f21f399c7c548e4c0bd7c157df76db577e4b61f5287991a60bd747f",
+    "execution.h": "46e454db60a5493a0c8f87b3c110dd543d282549905ebfc991838798172fbbf9",
+    "request_control.h": "9f8bcf9de3f0cdf4830b2fe75975f8ec1541794c0924e7d4a7196064cd3d219a"
+  },
+  "artifacts": [
+    {
+      "archive": "sdk-linux-arm64-2.5.0.tar.gz",
+      "archive_sha256": "fb86df3c9c1366ebb4be6599cb977063a5f3ccf4eff29074a12c9a9d49e5cbdc",
+      "artifact": {
+        "schema": "coakka.http.artifact-metadata.v1",
+        "product": "coakka-http-runtime",
+        "source_revision": "20ea61afd8284dc257b6ed84b3977bb71b9ea65f",
+        "target": "linux-aarch64",
+        "file": "libcoakka_http_host.so.2.5.0",
+        "size": 10006624,
+        "sha256": "32e3c3b254d239b1d86c8fa461c1bc1c87857db5bd9bb050286d0ebfd1534fda"
+      }
+    },
+    {
+      "archive": "sdk-linux-x86_64-2.5.0.tar.gz",
+      "archive_sha256": "b022390ce5f56c12a5b9b40692f4442da0de4f8c41fea10c49bec889b0b2b57f",
+      "artifact": {
+        "schema": "coakka.http.artifact-metadata.v1",
+        "product": "coakka-http-runtime",
+        "source_revision": "20ea61afd8284dc257b6ed84b3977bb71b9ea65f",
+        "target": "linux-x86_64",
+        "file": "libcoakka_http_host.so.2.5.0",
+        "size": 10580504,
+        "sha256": "c1bba9594ac7ae3fe5e4975e5e40625c2496d07df4ab99e97cb4e31c8915de2c"
+      }
+    },
+    {
+      "archive": "sdk-macos-arm64-2.5.0.tar.gz",
+      "archive_sha256": "1d5f0a2e572a2c0940ae408eb2d6446bcdc64d04cf2dee03f02495c2f974266f",
+      "artifact": {
+        "schema": "coakka.http.artifact-metadata.v1",
+        "product": "coakka-http-runtime",
+        "source_revision": "20ea61afd8284dc257b6ed84b3977bb71b9ea65f",
+        "target": "macos-aarch64",
+        "file": "libcoakka_http_host.2.5.0.dylib",
+        "size": 6786392,
+        "sha256": "6cbca5c565100e4f253a9543d2c4452c5577c2848af6bb4d0bb69cd5ec2b8b9a"
+      }
+    },
+    {
+      "archive": "sdk-windows-x86_64-2.5.0.tar.gz",
+      "archive_sha256": "f61968bdbb6488434a7312df3e62d6f15a659733b570377f0533b7cbf6e937b0",
+      "artifact": {
+        "schema": "coakka.http.artifact-metadata.v1",
+        "product": "coakka-http-runtime",
+        "source_revision": "20ea61afd8284dc257b6ed84b3977bb71b9ea65f",
+        "target": "windows-x86_64",
+        "file": "coakka_http_host.dll",
+        "size": 8652288,
+        "sha256": "4386f0ebf5bd863a72943c43a165f7bef03e599991c51c77e58f563f1f710076"
+      }
+    },
+    {
+      "archive": "sdk-windows-arm64-2.5.0.tar.gz",
+      "archive_sha256": "4ebe8ca372661d2b235c76448cfb460dabf40919def9033d7517d5109d21dcfb",
+      "artifact": {
+        "schema": "coakka.http.artifact-metadata.v1",
+        "product": "coakka-http-runtime",
+        "source_revision": "20ea61afd8284dc257b6ed84b3977bb71b9ea65f",
+        "target": "windows-aarch64",
+        "file": "coakka_http_host.dll",
+        "size": 6893056,
+        "sha256": "9e43422fa6d7254552a170a40f145d7996b04c35281bedeef1ea9d48ddc7bb43"
+      }
+    }
+  ]
+}
