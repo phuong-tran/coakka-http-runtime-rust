@@ -1,6 +1,6 @@
 [package]
 name = "coakka-http-runtime-rust"
-version = "2.5.1"
+version = "2.5.2"
 edition = "2021"
 rust-version = "1.77.2"
 license = "Apache-2.0"
@@ -14,3 +14,21 @@ description = "Rust connector for CoAkka HTTP Runtime"
 
 [lib]
 name = "coakka_http_runtime"
+
+[build-dependencies]
+sha2 = "=0.10.9"
+
+[target.aarch64-apple-darwin.dependencies]
+coakka-http-runtime-rust-native-macos-aarch64 = "=2.5.2"
+
+[target.x86_64-unknown-linux-gnu.dependencies]
+coakka-http-runtime-rust-native-linux-x86_64 = "=2.5.2"
+
+[target.aarch64-unknown-linux-gnu.dependencies]
+coakka-http-runtime-rust-native-linux-aarch64 = "=2.5.2"
+
+[target.x86_64-pc-windows-msvc.dependencies]
+coakka-http-runtime-rust-native-windows-x86_64 = "=2.5.2"
+
+[target.aarch64-pc-windows-msvc.dependencies]
+coakka-http-runtime-rust-native-windows-aarch64 = "=2.5.2"

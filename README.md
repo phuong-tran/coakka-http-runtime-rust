@@ -4,7 +4,7 @@
 
 **Your work. Your language. Connected.**
 
-CoAkka HTTP Runtime for Rust 2.5.1 lets you serve HTTP APIs, stream data
+CoAkka HTTP Runtime for Rust 2.5.2 lets you serve HTTP APIs, stream data
 and call upstream services. Write handlers in Rust and drive them on
 your own thread. The native Core handles connections, routing and limits.
 
@@ -18,6 +18,7 @@ your own thread. The native Core handles connections, routing and limits.
 - [Overview](#overview)
 - [Install and quickstart](#install-and-quickstart)
 - [Compatibility and versions](#compatibility-and-versions)
+  - [Reading the version](#reading-the-version)
 - [Upgrade or migrate](#upgrade-or-migrate)
 - [Features and guides](#features-and-guides)
   - [Buffered routes](#buffered-routes)
@@ -44,39 +45,16 @@ count and log the result. You can use each product independently.
 
 ## Install and quickstart
 
-Install Rust 1.77.2 or newer, Python 3.11 or newer available as `python3`,
-a native linker, libclang and the `bindgen` command. The tested CLI is
-`bindgen-cli` 0.71.1. The build uses
-the public headers from your local SDK. It needs no running daemon.
-
-Download the **native 2.5.0** archive for your OS and CPU from the
-[2.5.1 release assets](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1).
-Use the archive named `coakka-http-runtime-native-2.5.0-<target>.tar.gz`.
-Verify its SHA-256 against the release checksums before extracting.
-The same SDK supports multiple languages. You do not need to install Go.
-
-On Linux ARM64, in a new directory with the verified archive, run
+Use Rust 1.77.2 or newer and the standard linker for your target. On Windows
+use the MSVC toolchain. Cargo selects the native package for your target
+and verifies it against the connector's locked SDK during the build.
+You can run the example without installing a separate SDK.
 
 ```sh
-mkdir sdk
-tar -xzf coakka-http-runtime-native-2.5.0-linux-aarch64.tar.gz -C sdk
-export COAKKA_HTTP_SDK="$PWD/sdk"
-export LD_LIBRARY_PATH="$COAKKA_HTTP_SDK/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 cargo new --bin hello
 cd hello
-cargo add coakka-http-runtime-rust@=2.5.1
+cargo add coakka-http-runtime-rust@=2.5.2
 ```
-
-On macOS set `COAKKA_HTTP_SDK` to the extracted directory and add its
-`lib` directory to `DYLD_LIBRARY_PATH` for local testing. On Windows use
-a Visual Studio developer shell and set `$env:COAKKA_HTTP_SDK` to the
-absolute SDK directory. Add its `bin` directory to the start of
-`$env:Path`. Use an SDK and Rust target of the same architecture.
-
-To build from the [source repository](https://github.com/phuong-tran/coakka-http-runtime-rust), clone it beside your
-`hello` project. In place of the registry command, run
-`cargo add --path ../coakka-http-runtime-rust` from `hello`.
-The same native SDK is required for both installation methods.
 
 Replace `src/main.rs` with the following program.
 
@@ -117,20 +95,25 @@ Core can still be interrupted before the client receives it.
 | `macos-aarch64` | macOS 11 or newer on Apple silicon |
 | `windows-x86_64`, `windows-aarch64` | Windows with a matching MSVC target |
 
-The crate uses Rust 2021. Version 2.5.1 is connector revision 1 on
-Core generation 2.5, SDK 2.5.0, ABI 10. The first two numbers name
-the Core generation. The third identifies the connector revision.
-The build checks the SDK metadata, headers and native image against
-the packaged lock. Startup checks the loaded ABI. Keep the matching
-library on the loader path when you run the application.
+### Reading the version
+
+In `2.5.2`, the first two numbers identify Core generation `2.5`. The final
+`2` means this is the second Rust connector revision for that Core.
+A connector revision can change packaging while keeping the same Core and ABI.
+
+This Rust 2021 crate uses SDK `2.5.0` and ABI `10`. The build verifies the
+headers, generated Rust declarations and native library against pinned hashes.
+Startup checks the loaded ABI. Set `COAKKA_HTTP_SDK` to the absolute path of a
+matching extracted SDK only when you need an explicit build input. An invalid
+override stops the build.
 
 ## Upgrade or migrate
 
-Use `coakka-http-runtime-rust = "=2.5.1"` under `[dependencies]` in
-`Cargo.toml`. Replace any local path to a development checkout with that
-pin. Keep `use coakka_http_runtime` in Rust. Regenerate the lockfile
-with `cargo check` and commit it with the application. Upgrade the
-installed SDK at the same time.
+Change a previous exact pin or path dependency to
+`coakka-http-runtime-rust = "=2.5.2"` under `[dependencies]` in `Cargo.toml`.
+Keep `use coakka_http_runtime`. Remove any old SDK and loader environment
+overrides to use the bundled library. Run `cargo check` and commit `Cargo.lock`.
+The previous `2.5.1` release required a separate SDK, Python and bindgen.
 
 ## Features and guides
 
@@ -186,8 +169,19 @@ Changing protocol profile or security mode requires a new runtime.
 
 ## Deployment
 
-Keep the matching native library with your deployment on bare metal,
-a VM, an edge host or in a container. Control library search paths.
+`cargo run` sets up the local library search path. To ship a standalone
+application, build with `cargo build --release --message-format=json` and find
+the connector's `build-script-executed` message. Copy the library from
+`lib/` under its `out_dir` and retain its license and notices.
+
+- On Windows, place `coakka_http_host.dll` beside the executable.
+- On Linux, preserve the library symlinks and use an application-relative
+  runpath such as `$ORIGIN/lib` for a sibling `lib/` directory.
+- On macOS, preserve the dylib symlinks and link with a runpath such as
+  `@executable_path/lib` before signing the app.
+
+Use a trusted library directory on servers, edge devices and in containers.
+
 For HTTP/3 expose UDP as well as TCP when serving all three protocols.
 Allow time for drain before terminating a process or Kubernetes pod.
 
@@ -204,11 +198,13 @@ See [Contact and support](https://github.com/phuong-tran/coakka-samples/blob/mai
 
 ## Sponsorship
 
-[Sponsor CoAkka on GitHub](https://github.com/sponsors/phuong-tran).
+Support CoAkka through [GitHub Sponsors](https://github.com/sponsors/phuong-tran)
+or [Ko-fi](https://ko-fi.com/phuongnamtran).
+
 For sponsorship or licensing inquiries contact [contact@coakka.io](mailto:contact@coakka.io).
 
 ## License
 
 The Rust connector is under the [Apache License 2.0](https://github.com/phuong-tran/coakka-samples/blob/main/LICENSE).
-The separately installed native SDK carries its own license and notices.
+The bundled native library carries its own license and notices.
 See [Package licensing](https://github.com/phuong-tran/coakka-samples/blob/main/docs/common/package-licensing.md).

@@ -26,7 +26,14 @@ fn admitted_image_is_actually_loaded() {
         .collect();
     assert_eq!(images.len(), 1, "{images:?}");
     let image = images.first().unwrap();
-    let expected = PathBuf::from(std::env::var_os("COAKKA_HTTP_SDK").unwrap())
+    // Registry builds link the validated copy under Cargo's target tree.
+    // Checkout builds continue to link the explicitly selected SDK.
+    let root = if option_env!("HTTP_TEST_LINK_LOCAL").is_some() {
+        PathBuf::from(env!("OUT_DIR"))
+    } else {
+        PathBuf::from(std::env::var_os("COAKKA_HTTP_SDK").unwrap())
+    };
+    let expected = root
         .join("lib/libcoakka_http_host.so")
         .canonicalize()
         .unwrap();
